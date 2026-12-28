@@ -136,5 +136,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send(code, reply)
 
 if __name__ == "__main__":
+    import os
+    port = int(os.environ.get("PORT",5000))
     print("Server running at http://localhost:5000")
-    ThreadingHTTPServer(("127.0.0.1", 5000), Handler).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0",port),Handler).serve_forever()
